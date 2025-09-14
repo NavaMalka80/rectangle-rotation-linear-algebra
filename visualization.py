@@ -1,12 +1,8 @@
 """
 visualization.py
 ===============
-מודול פונקציות הציור והתצוגה החזותית
-
-כולל:
-- ציור מלבנים וצורות גיאומטריות
-- אנימציות וסיבובים חזותיים
-- עיצוב גרפים ותרשימים
+Display and visualization functions for geometric animations.
+Contains drawing functions, plot styling, and animation utilities.
 """
 
 import matplotlib.pyplot as plt
@@ -14,84 +10,62 @@ import numpy as np
 from rectangle_data import COLORS, PLOT_SETTINGS
 
 def setup_plot():
-    """
-    מגדיר את הגרף הבסיסי עם כל ההגדרות הנדרשות
-    """
+    """Initialize plot with basic settings"""
     plt.figure(figsize=PLOT_SETTINGS['figure_size'])
-    plt.ion()  # הפעלת מצב אינטראקטיבי
+    plt.ion()
 
 def draw_rectangle(corners, angle, show_details=True):
-    """
-    מציור את המלבן עם הפינות והקווים
-    
-    Args:
-        corners (list): 4 פינות המלבן המסובב
-        angle (float): הזווית הנוכחית (להצגה בכותרת)
-        show_details (bool): האם להציג פרטים נוספים
-    """
-    # נקה את הגרף
+    """Draw rectangle with corners and connecting lines"""
     plt.clf()
     
-    # הגדרות הגרף
     plt.xlim(PLOT_SETTINGS['x_limits'])
     plt.ylim(PLOT_SETTINGS['y_limits'])
     plt.grid(True, alpha=0.3)
     plt.axis('equal')
     
-    # כותרת דינמית
-    title = f'סיבוב מלבן - זווית: {angle:.1f}°'
+    title = f'Rectangle Rotation - Angle: {angle:.1f}°'
     if show_details:
-        title += f' | ראדיאנים: {angle * np.pi / 180:.3f}'
+        title += f' | Radians: {angle * np.pi / 180:.3f}'
     
     plt.title(title, fontsize=PLOT_SETTINGS['title_font_size'], pad=20)
-    plt.xlabel('X', fontsize=PLOT_SETTINGS['label_font_size'])
-    plt.ylabel('Y', fontsize=PLOT_SETTINGS['label_font_size'])
+    plt.xlabel('X-axis', fontsize=PLOT_SETTINGS['label_font_size'])
+    plt.ylabel('Y-axis', fontsize=PLOT_SETTINGS['label_font_size'])
     
-    # המרת הפינות למערכים נפרדים של x ו-y
     x_coords = [corner[0] for corner in corners]
     y_coords = [corner[1] for corner in corners]
     
-    # הוספת הנקודה הראשונה בסוף כדי לסגור את הפוליגון
     x_coords.append(x_coords[0])
     y_coords.append(y_coords[0])
     
-    # ציור הקווים המחברים (אפור)
     plt.plot(x_coords, y_coords, 
              color=COLORS['line_color'], 
              linewidth=PLOT_SETTINGS['line_width'], 
-             label='קווי המלבן')
+             label='Rectangle edges')
     
-    # ציור נקודות הפינות (אדום)
     plt.scatter(x_coords[:-1], y_coords[:-1], 
                 color=COLORS['corner_color'], 
                 s=PLOT_SETTINGS['corner_size'], 
                 zorder=5, 
-                label='פינות המלבן')
+                label='Corner points')
     
-    # הוספת מספרי פינות אם נדרש
     if show_details:
         for i, (x, y) in enumerate(zip(x_coords[:-1], y_coords[:-1])):
             plt.annotate(f'{i+1}', (x, y), xytext=(5, 5), textcoords='offset points',
                         fontsize=10, fontweight='bold', color=COLORS['text_color'])
     
-    # ציון הרשת והמרכז
     plt.axhline(y=0, color=COLORS['axis_color'], linewidth=0.5)
     plt.axvline(x=0, color=COLORS['axis_color'], linewidth=0.5)
     plt.scatter([0], [0], color=COLORS['center_color'], 
-                s=50, marker='+', label='מרכז', linewidth=3)
+                s=50, marker='+', label='Center', linewidth=3)
     
     if show_details:
         plt.legend()
 
 def draw_coordinate_system():
-    """
-    מציור מערכת צירים מפורטת
-    """
-    # ציור צירים מורחבים
+    """Draw detailed coordinate system"""
     plt.axhline(y=0, color='black', linewidth=1, alpha=0.8)
     plt.axvline(x=0, color='black', linewidth=1, alpha=0.8)
     
-    # סימון נקודות על הצירים
     for i in range(-4, 5):
         if i != 0:
             plt.plot(i, 0, 'ko', markersize=3)
@@ -100,20 +74,11 @@ def draw_coordinate_system():
             plt.text(-0.2, i, str(i), va='center', fontsize=8)
 
 def create_animation_frame(corners, angle, frame_number, total_frames):
-    """
-    יוצר פריים יחיד באנימציה
-    
-    Args:
-        corners (list): פינות המלבן
-        angle (float): זווית נוכחית
-        frame_number (int): מספר הפריים הנוכחי
-        total_frames (int): סך כל הפריימים
-    """
+    """Create single animation frame"""
     draw_rectangle(corners, angle, show_details=True)
     
-    # הוספת מידע על התקדמות האנימציה
     progress = (frame_number / total_frames) * 100
-    status_text = f'פריים: {frame_number}/{total_frames} | התקדמות: {progress:.1f}%'
+    status_text = f'Frame: {frame_number}/{total_frames} | Progress: {progress:.1f}%'
     plt.figtext(0.02, 0.02, status_text, fontsize=8, 
                 bbox=dict(boxstyle="round,pad=0.3", facecolor="lightgray"))
     
@@ -121,13 +86,7 @@ def create_animation_frame(corners, angle, frame_number, total_frames):
     plt.pause(PLOT_SETTINGS['animation_delay'])
 
 def draw_rotation_trail(trail_points, current_corner_index=0):
-    """
-    מציור עקבות הסיבוב של פינה מסוימת
-    
-    Args:
-        trail_points (list): רשימה של נקודות העקבות
-        current_corner_index (int): אינדקס הפינה לעקיבה
-    """
+    """Draw rotation trail for specific corner"""
     if len(trail_points) > 1:
         x_trail = [point[current_corner_index][0] for point in trail_points]
         y_trail = [point[current_corner_index][1] for point in trail_points]
@@ -137,21 +96,14 @@ def draw_rotation_trail(trail_points, current_corner_index=0):
                 linewidth=1, 
                 alpha=0.6, 
                 linestyle='--', 
-                label=f'עקבות פינה {current_corner_index + 1}')
+                label=f'Corner {current_corner_index + 1} trail')
 
 def show_rotation_vectors(corners, center_point=None):
-    """
-    מציג וקטורים מהמרכז לכל פינה
-    
-    Args:
-        corners (list): פינות המלבן
-        center_point (np.ndarray): נקודת המרכז (אופציונלי)
-    """
+    """Display vectors from center to each corner"""
     if center_point is None:
         center_point = np.array([0, 0])
     
     for i, corner in enumerate(corners):
-        # וקטור מהמרכז לפינה
         dx = corner[0] - center_point[0]
         dy = corner[1] - center_point[1]
         
@@ -161,14 +113,8 @@ def show_rotation_vectors(corners, center_point=None):
                  alpha=0.5, length_includes_head=True)
 
 def display_matrix_info(rotation_matrix, angle):
-    """
-    מציג מידע על מטריצת הסיבוב על הגרף
-    
-    Args:
-        rotation_matrix (np.ndarray): מטריצת הסיבוב
-        angle (float): זווית הסיבוב
-    """
-    matrix_text = f'מטריצת סיבוב ({angle:.1f}°):\n'
+    """Display rotation matrix information on plot"""
+    matrix_text = f'Rotation Matrix ({angle:.1f}°):\n'
     matrix_text += f'[{rotation_matrix[0,0]:6.3f}  {rotation_matrix[0,1]:6.3f}]\n'
     matrix_text += f'[{rotation_matrix[1,0]:6.3f}  {rotation_matrix[1,1]:6.3f}]'
     
@@ -178,56 +124,34 @@ def display_matrix_info(rotation_matrix, angle):
                          edgecolor="gray"))
 
 def save_frame(filename, dpi=100):
-    """
-    שמירת הפריים הנוכחי כקובץ תמונה
-    
-    Args:
-        filename (str): שם הקובץ
-        dpi (int): רזולוציה
-    """
+    """Save current frame as image file"""
     plt.savefig(filename, dpi=dpi, bbox_inches='tight')
-    print(f"נשמר פריים: {filename}")
+    print(f"Frame saved: {filename}")
 
 def close_animation():
-    """
-    סוגר את האנימציה בצורה נאה
-    """
-    plt.ioff()  # כיבוי מצב אינטראקטיבי
+    """Close animation cleanly"""
+    plt.ioff()
     plt.show()
 
 def create_comparison_plot(original_corners, rotated_corners, angle):
-    """
-    יוצר גרף השוואה בין המלבן המקורי למסובב
-    
-    Args:
-        original_corners (list): פינות המלבן המקורי
-        rotated_corners (list): פינות המלבן המסובב
-        angle (float): זווית הסיבוב
-    """
+    """Create comparison plot between original and rotated rectangle"""
     plt.figure(figsize=(12, 6))
     
-    # גרף משמאל - מלבן מקורי
     plt.subplot(1, 2, 1)
     draw_rectangle(original_corners, 0, show_details=False)
-    plt.title('מלבן מקורי', fontsize=12)
+    plt.title('Original Rectangle', fontsize=12)
     
-    # גרף מימין - מלבן מסובב
     plt.subplot(1, 2, 2)
     draw_rectangle(rotated_corners, angle, show_details=False)
-    plt.title(f'מלבן מסובב ב-{angle:.1f}°', fontsize=12)
+    plt.title(f'Rotated Rectangle {angle:.1f}°', fontsize=12)
     
     plt.tight_layout()
     plt.show()
 
-# פונקציות עזר לעיצוב
 def set_dark_theme():
-    """
-    מגדיר ערכת צבעים כהה לגרפים
-    """
+    """Apply dark color theme to plots"""
     plt.style.use('dark_background')
     
 def reset_theme():
-    """
-    מחזיר לערכת הצבעים הברירת מחדל
-    """
+    """Reset to default color theme"""
     plt.style.use('default')

@@ -1,69 +1,51 @@
 """
 rectangle_data.py
 ================
-מודול הנתונים וההגדרות של התוכנית
-
-כולל:
-- הגדרות צבעים ועיצוב
-- נתוני המלבן הבסיסי
-- פרמטרים של האנימציה
-- הגדרות תצוגה
+Data definitions and configuration settings for the rectangle rotation program.
+Contains initial coordinates, display settings, colors, and animation parameters.
 """
 
 import numpy as np
 
-# ==================== הגדרות המלבן ====================
-
-# פינות המלבן המקורי (מרכז בראשית הצירים)
+# Rectangle definition - centered at origin
 INITIAL_RECTANGLE_CORNERS = [
-    np.array([-2.0, -1.0]),  # פינה 1: שמאל-תחתון
-    np.array([2.0, -1.0]),   # פינה 2: ימין-תחתון
-    np.array([2.0, 1.0]),    # פינה 3: ימין-עליון
-    np.array([-2.0, 1.0])    # פינה 4: שמאל-עליון
+    np.array([-2.0, -1.0]),  # Bottom-left
+    np.array([2.0, -1.0]),   # Bottom-right
+    np.array([2.0, 1.0]),    # Top-right
+    np.array([-2.0, 1.0])    # Top-left
 ]
 
-# מידות המלבן
 RECTANGLE_WIDTH = 4.0
 RECTANGLE_HEIGHT = 2.0
 RECTANGLE_CENTER = np.array([0.0, 0.0])
 
-# ==================== הגדרות אנימציה ====================
-
-# פרמטרי סיבוב
+# Animation settings
 ROTATION_SETTINGS = {
-    'start_angle': 0,           # זווית התחלה (מעלות)
-    'end_angle': 360,           # זווית סיום (מעלות)
-    'step_size': 5,             # גודל הקפיצה (מעלות)
-    'animation_speed': 0.1,     # השהיה בין פריימים (שניות)
-    'continuous_rotation': True, # האם לחזור על הסיבוב
-    'show_trail': False,        # האם להציג עקבות
-    'trail_length': 20          # אורך העקבות המקסימלי
+    'start_angle': 0,
+    'end_angle': 360,
+    'step_size': 5,
+    'animation_speed': 0.1,
+    'continuous_rotation': True,
+    'show_trail': False,
+    'trail_length': 20
 }
 
-# חישוב מספר הפריימים
 TOTAL_FRAMES = int((ROTATION_SETTINGS['end_angle'] - ROTATION_SETTINGS['start_angle']) 
                    / ROTATION_SETTINGS['step_size'])
 
-# ==================== הגדרות צבעים ====================
-
+# Color scheme
 COLORS = {
-    # צבעי המלבן
-    'corner_color': 'red',          # צבע פינות המלבן
-    'line_color': 'gray',           # צבע קווי המלבן
-    'center_color': 'blue',         # צבע נקודת המרכז
-    
-    # צבעי מערכת הצירים
-    'axis_color': 'black',          # צבע צירי הקואורדינטות
-    'grid_color': 'lightgray',      # צבע הרשת
-    
-    # צבעים נוספים
-    'text_color': 'darkblue',       # צבע טקסט
-    'trail_color': 'orange',        # צבע עקבות הסיבוב
-    'vector_color': 'green',        # צבע וקטורים
-    'highlight_color': 'yellow'     # צבע הדגשה
+    'corner_color': 'red',
+    'line_color': 'gray',
+    'center_color': 'blue',
+    'axis_color': 'black',
+    'grid_color': 'lightgray',
+    'text_color': 'darkblue',
+    'trail_color': 'orange',
+    'vector_color': 'green',
+    'highlight_color': 'yellow'
 }
 
-# ערכות צבעים חלופיות
 COLOR_THEMES = {
     'classic': COLORS,
     
@@ -92,98 +74,86 @@ COLOR_THEMES = {
     }
 }
 
-# ==================== הגדרות תצוגה ====================
-
+# Display settings
 PLOT_SETTINGS = {
-    # גודל ומבנה הגרף
-    'figure_size': (10, 8),         # גודל החלון
-    'x_limits': (-4, 4),            # גבולות ציר X
-    'y_limits': (-4, 4),            # גבולות ציר Y
-    'aspect_ratio': 'equal',        # יחס גובה-רוחב
-    
-    # גדלים וגופנים
-    'title_font_size': 14,          # גודל כותרת
-    'label_font_size': 12,          # גודל תוויות צירים
-    'legend_font_size': 10,         # גודל מקרא
-    
-    # עיצוב אלמנטים
-    'line_width': 2,                # עובי קווים
-    'corner_size': 80,              # גודל נקודות פינות
-    'grid_alpha': 0.3,              # שקיפות הרשת
-    'animation_delay': 0.1          # השהיה באנימציה
+    'figure_size': (10, 8),
+    'x_limits': (-4, 4),
+    'y_limits': (-4, 4),
+    'aspect_ratio': 'equal',
+    'title_font_size': 14,
+    'label_font_size': 12,
+    'legend_font_size': 10,
+    'line_width': 2,
+    'corner_size': 80,
+    'grid_alpha': 0.3,
+    'animation_delay': 0.1
 }
 
-# ==================== הגדרות מידע ====================
-
-# מידע על התוכנית
+# Program information
 PROGRAM_INFO = {
-    'title': '🔄 אפליקציית סיבוב מלבן באמצעות אלגברה לינארית 🔄',
+    'title': 'Rectangle Rotation - Linear Algebra Demonstration',
     'version': '2.0.0',
     'author': 'Claude AI Assistant',
-    'description': 'תוכנית המדגימה עקרונות אלגברה לינארית דרך סיבוב מלבן',
+    'description': 'Program demonstrating linear algebra principles through rectangle rotation',
     'features': [
-        'יצירת מטריצות סיבוב ידנית',
-        'כפל מטריצה-וקטור',
-        'טרנספורמציות לינאריות',
-        'ויזואליזציה של סיבובים במרחב 2D',
-        'מבנה מודולרי ומסודר'
+        'Manual rotation matrix creation',
+        'Matrix-vector multiplication',
+        'Linear transformations',
+        '2D rotation visualization',
+        'Modular code structure'
     ]
 }
 
-# הודעות למשתמש
+# User messages
 MESSAGES = {
     'welcome': f"""
 {PROGRAM_INFO['title']}
 {'=' * 60}
-התוכנית מדגימה:""",
+The program demonstrates:""",
     
-    'start_animation': "\nלחץ Enter להתחלת האנימציה...",
+    'start_animation': "\nPress Enter to start animation...",
     
     'animation_running': """
-מתחיל אנימציית סיבוב המלבן...
-לעצירה, לחץ Ctrl+C
+Starting rectangle rotation animation...
+Press Ctrl+C to stop
 {'-' * 40}""",
     
     'animation_stopped': """
 {'=' * 50}
-האנימציה הופסקה על ידי המשתמש
-תודה שהשתמשת באפליקציית סיבוב המלבן!
+Animation stopped by user
+Thank you for using the rectangle rotation application!
 {'=' * 50}""",
     
     'full_rotation': """
 {'-' * 40}
-סיבוב מלא הושלם, מתחיל מחדש...
+Full rotation completed, restarting...
 {'-' * 40}""",
     
     'matrix_demo': """
 {'='*60}
-הדגמת עקרונות מטריצת סיבוב
+Rotation Matrix Principles Demonstration
 {'='*60}"""
 }
 
-# ==================== נתוני דוגמה ====================
-
-# דוגמאות לזוויות מיוחדות
+# Special angles for demonstration
 SPECIAL_ANGLES = {
-    'right_angle': 90,      # זווית ישרה
-    'straight_angle': 180,  # זווית פשוטה
-    'full_rotation': 360,   # סיבוב מלא
-    'half_right': 45,       # חצי זווית ישרה
-    'third_right': 30,      # שליש זווית ישרה
-    'sixth_right': 60       # שני שליש זווית ישרה
+    'right_angle': 90,
+    'straight_angle': 180,
+    'full_rotation': 360,
+    'half_right': 45,
+    'third_right': 30,
+    'sixth_right': 60
 }
 
-# נקודות בדיקה למטריצות
+# Test vectors
 TEST_VECTORS = [
-    np.array([1, 0]),       # וקטור יחידה בכיוון X
-    np.array([0, 1]),       # וקטור יחידה בכיוון Y
-    np.array([1, 1]),       # וקטור אלכסוני
-    np.array([-1, 1])       # וקטור אלכסוני הפוך
+    np.array([1, 0]),
+    np.array([0, 1]),
+    np.array([1, 1]),
+    np.array([-1, 1])
 ]
 
-# ==================== הגדרות גיבוי ====================
-
-# הגדרות ברירת מחדל במקרה של שגיאה
+# Default settings backup
 DEFAULT_SETTINGS = {
     'corners': INITIAL_RECTANGLE_CORNERS,
     'colors': COLORS,
@@ -192,14 +162,12 @@ DEFAULT_SETTINGS = {
     'animation_delay': 0.1
 }
 
-# ==================== פונקציות עזר ====================
-
 def get_current_theme():
-    """מחזיר את ערכת הצבעים הנוכחית"""
+    """Return current color theme"""
     return COLORS
 
 def set_color_theme(theme_name):
-    """מגדיר ערכת צבעים חדשה"""
+    """Set new color theme"""
     global COLORS
     if theme_name in COLOR_THEMES:
         COLORS.update(COLOR_THEMES[theme_name])
@@ -207,7 +175,7 @@ def set_color_theme(theme_name):
     return False
 
 def get_rectangle_info():
-    """מחזיר מידע מפורט על המלבן"""
+    """Return detailed rectangle information"""
     return {
         'corners': INITIAL_RECTANGLE_CORNERS,
         'width': RECTANGLE_WIDTH,
@@ -218,17 +186,14 @@ def get_rectangle_info():
     }
 
 def validate_settings():
-    """בודק שכל ההגדרות תקינות"""
+    """Check if all settings are valid"""
     try:
-        # בדיקת פינות המלבן
         if len(INITIAL_RECTANGLE_CORNERS) != 4:
             return False
-        
-        # בדיקת הגדרות סיבוב
+            
         if ROTATION_SETTINGS['step_size'] <= 0:
             return False
             
-        # בדיקת צבעים
         required_colors = ['corner_color', 'line_color', 'center_color']
         if not all(color in COLORS for color in required_colors):
             return False
